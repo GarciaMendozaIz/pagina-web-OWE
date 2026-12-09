@@ -18,8 +18,8 @@ export const t = {
     },
     nav: { services: "Servicios", choreo: "Coreografías", online: "Curso Online", inPerson: "Curso presencial (En Monterrey)", cta: "Ver coreografías", menu: "Abrir menú" },
     hero: {
-      h1: "Baile sorpresa para boda: tu vals de novios, aunque tengas dos pies izquierdos",
-      sub: "Aprende coreografías de vals con tus canciones favoritas, a tu ritmo y desde casa.",
+      h1: "Cómo bailar el vals en tu boda",
+      sub: "Diseñamos tu vals con tus canciones favoritas, a tu ritmo y desde casa.",
       cta: "Ver coreografías grabadas",
       chips: ["mix de baile para novios", "vals con papá", "baile novio y mamá", "coreografía de boda sin saber bailar", "baile de novios estilo bachata, salsa o balada pop"],
     },
