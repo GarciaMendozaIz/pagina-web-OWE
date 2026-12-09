@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All page copy lives in src/lib/i18n.ts (es default, en); components read from it so the ES|EN switch translates without reload.
+- Language is chosen client-side (saved in localStorage) and via `?lang=en` for hreflang/SEO head().
+- Media (logo, hero video, stills) are Lovable CDN asset pointers in src/assets; favicon is public/favicon.png.
