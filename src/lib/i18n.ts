@@ -7,6 +7,13 @@ export const LINKS = {
   pkg3: "https://pay.hotmart.com/D104437321P?off=7uuwxjms&bid=1796779574401",
   whatsapp:
     "https://api.whatsapp.com/send?phone=5218117907633&text=Hola!%20Me%20interesan%20los%20cursos%20presenciales%20de%20Vals%20para%20Novios.%20Mi%20nombre%20es%20",
+  customSong:
+    "https://api.whatsapp.com/send?phone=5218117907633&text=Hola!%20Me%20interesa%20una%20canción%20específica%20para%20mi%20vals.%20Mi%20nombre%20es%20",
+  whatsappInfo:
+    "https://api.whatsapp.com/send?phone=5218117907633&text=%C2%A1Hola!%20Me%20interesa%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20vals%20para%20novios",
+  instagram: "https://www.instagram.com/ourweddingexperience",
+  facebook: "https://www.facebook.com/OurWeddingExperience/",
+  youtube: "https://www.youtube.com/@ourweddingexperience",
 };
 
 export const t = {
@@ -29,6 +36,15 @@ export const t = {
       text: "Nuestras coreografías ya están grabadas paso a paso. Compras un pase de acceso al curso por un tiempo determinado y practicas cuando quieras.",
       buy: "Comprar acceso",
       level: "Nivel",
+      levelFilter: "Nivel",
+      genreFilter: "Género",
+      all: "Todos",
+      empty: "No hay coreografías con esa combinación. Prueba otro nivel o género.",
+      reset: "Ver todas",
+      custom: {
+        title: "¿No ves la canción que buscas? Contáctanos y generamos una coreografía personalizada para ti",
+        cta: "Escríbenos por WhatsApp",
+      },
       cards: [
         { song: "Perfect", style: "Vals clásico", level: "Principiante" },
         { song: "Thinking Out Loud", style: "Balada pop", level: "Principiante" },
@@ -105,6 +121,15 @@ export const t = {
       text: "Our choreographies are already recorded step by step. You buy an access pass to the course for a set period and practice whenever you like.",
       buy: "Buy access",
       level: "Level",
+      levelFilter: "Level",
+      genreFilter: "Genre",
+      all: "All",
+      empty: "No choreographies match that combination. Try another level or genre.",
+      reset: "Show all",
+      custom: {
+        title: "Don't see the song you're looking for? Contact us and we'll create a personalized choreography for you",
+        cta: "Message us on WhatsApp",
+      },
       cards: [
         { song: "Perfect", style: "Classic waltz", level: "Beginner" },
         { song: "Thinking Out Loud", style: "Pop ballad", level: "Beginner" },

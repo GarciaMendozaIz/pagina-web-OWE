@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, ChevronDown, Menu, X, Instagram, Facebook, MessageCircle, Music2 } from "lucide-react";
+import { Check, ChevronDown, Menu, X, Instagram, Facebook, MessageCircle, Youtube } from "lucide-react";
 import { z } from "zod";
 import { t, LINKS, type Lang } from "@/lib/i18n";
 import logo from "@/assets/owe-logo.png.asset.json";
@@ -41,6 +41,7 @@ export const Route = createFileRoute("/")({
 });
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+const ALL = "__all__";
 
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -79,12 +80,32 @@ function SectionHead({ eyebrow, title, text }: { eyebrow?: string; title: string
   );
 }
 
+function FilterRow({ label, allLabel, options, value, onChange }: { label: string; allLabel: string; options: string[]; value: string; onChange: (v: string) => void }) {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label={label}>
+      <span className="mr-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">{label}</span>
+      {options.map((o) => (
+        <button key={o} onClick={() => onChange(o)} aria-pressed={value === o}
+          className={`rounded-full border px-4 py-1.5 text-xs font-medium transition ${value === o ? "border-transparent bg-gold-gradient text-white shadow-glow" : "border-gold/30 bg-card text-navy hover:border-gold hover:text-gold-deep"}`}>
+          {o === ALL ? allLabel : o}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function Index() {
   const search = Route.useSearch();
   const [lang, setLang] = useState<Lang>(search.lang === "en" ? "en" : "es");
   const [menuOpen, setMenuOpen] = useState(false);
   const [svcOpen, setSvcOpen] = useState(false);
+  const [level, setLevel] = useState(ALL);
+  const [genre, setGenre] = useState(ALL);
   const d = t[lang];
+
+  const levels = [ALL, ...Array.from(new Set(d.choreo.cards.map((c) => c.level)))];
+  const genres = [ALL, ...Array.from(new Set(d.choreo.cards.map((c) => c.style)))];
+  const visible = d.choreo.cards.filter((c) => (level === ALL || c.level === level) && (genre === ALL || c.style === genre));
 
   useEffect(() => {
     if (search.lang) return;
@@ -189,26 +210,41 @@ function Index() {
           <Glitter count={10} />
           <div className="relative mx-auto max-w-6xl">
             <SectionHead eyebrow={d.choreo.eyebrow} title={d.choreo.title} text={d.choreo.text} />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {d.choreo.cards.map((c, i) => (
-                <Reveal key={c.song}>
-                  <article className="group h-full overflow-hidden rounded-2xl border border-gold/20 bg-card shadow-soft transition hover:-translate-y-1 hover:shadow-elegant">
-                    <div className="relative aspect-video overflow-hidden bg-warm">
-                      <img src={i % 2 ? coupleImg.url : heroPoster.url} alt={`${c.style}: ${c.song}`} loading="lazy" width={1920} height={1080} className="size-full object-cover transition duration-700 group-hover:scale-105" />
-                      <span className="absolute inset-0 flex items-center justify-center bg-navy/20">
-                        <span className="flex size-14 items-center justify-center rounded-full bg-white/90 text-gold-deep shadow-lg">▶</span>
-                      </span>
-                    </div>
-                    <div className="p-6">
-                      <p className="text-xs font-semibold uppercase tracking-widest text-gold-deep">{c.style}</p>
-                      <h3 className="mt-2 font-display text-2xl text-navy">{c.song}</h3>
-                      <p className="mt-1 text-sm text-muted-foreground">{d.choreo.level}: {c.level}</p>
-                      <a href={LINKS.choreo} {...ext} className="btn-gold mt-5 block w-full px-5 py-3 text-center text-sm">{d.choreo.buy}</a>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
+            <div className="mb-10 flex flex-col items-center gap-3">
+              <FilterRow label={d.choreo.levelFilter} allLabel={d.choreo.all} options={levels} value={level} onChange={setLevel} />
+              <FilterRow label={d.choreo.genreFilter} allLabel={d.choreo.all} options={genres} value={genre} onChange={setGenre} />
             </div>
+            {visible.length === 0 ? (
+              <div className="mx-auto max-w-xl rounded-2xl border border-gold/20 bg-card p-8 text-center shadow-soft">
+                <p className="text-muted-foreground">{d.choreo.empty}</p>
+                <button onClick={() => { setLevel(ALL); setGenre(ALL); }} className="btn-gold mt-5 px-6 py-2.5 text-sm">{d.choreo.reset}</button>
+              </div>
+            ) : (
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {visible.map((c, i) => (
+                  <Reveal key={c.song}>
+                    <article className="group h-full overflow-hidden rounded-2xl border border-gold/20 bg-card shadow-soft transition hover:-translate-y-1 hover:shadow-elegant">
+                      <div className="relative aspect-video overflow-hidden bg-warm">
+                        <img src={i % 2 ? coupleImg.url : heroPoster.url} alt={`${c.style}: ${c.song}`} loading="lazy" width={1920} height={1080} className="size-full object-cover transition duration-700 group-hover:scale-105" />
+                        <span className="absolute inset-0 flex items-center justify-center bg-navy/20">
+                          <span className="flex size-14 items-center justify-center rounded-full bg-white/90 text-gold-deep shadow-lg">▶</span>
+                        </span>
+                      </div>
+                      <div className="p-6">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-gold-deep">{c.style}</p>
+                        <h3 className="mt-2 font-display text-2xl text-navy">{c.song}</h3>
+                        <p className="mt-1 text-sm text-muted-foreground">{d.choreo.level}: {c.level}</p>
+                        <a href={LINKS.choreo} {...ext} className="btn-gold mt-5 block w-full px-5 py-3 text-center text-sm">{d.choreo.buy}</a>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            )}
+            <Reveal className="mx-auto mt-12 max-w-3xl rounded-2xl border border-gold/25 bg-card p-8 text-center shadow-soft">
+              <h3 className="font-display text-2xl leading-snug text-navy">{d.choreo.custom.title}</h3>
+              <a href={LINKS.customSong} {...ext} className="btn-gold mt-6 inline-flex items-center gap-2 px-7 py-3 text-sm"><MessageCircle className="size-5" />{d.choreo.custom.cta}</a>
+            </Reveal>
             <Reveal className="mx-auto mt-16 max-w-3xl rounded-2xl bg-section-gradient p-8 text-center">
               <h3 className="font-display text-2xl text-navy">{d.choreo.seoTitle}</h3>
               <p className="mt-4 leading-relaxed text-muted-foreground">{d.choreo.seo}</p>
@@ -330,10 +366,10 @@ function Index() {
         <div className="gold-divider mx-auto my-6" />
         <div className="flex justify-center gap-4">
           {[
-            { href: "https://www.instagram.com/", label: "Instagram", Icon: Instagram },
-            { href: "https://www.facebook.com/", label: "Facebook", Icon: Facebook },
-            { href: "https://www.tiktok.com/", label: "TikTok", Icon: Music2 },
-            { href: LINKS.whatsapp, label: d.footer.whatsapp, Icon: MessageCircle },
+            { href: LINKS.instagram, label: "Instagram", Icon: Instagram },
+            { href: LINKS.facebook, label: "Facebook", Icon: Facebook },
+            { href: LINKS.youtube, label: "YouTube", Icon: Youtube },
+            { href: LINKS.whatsappInfo, label: d.footer.whatsapp, Icon: MessageCircle },
           ].map(({ href, label, Icon }) => (
             <a key={label} href={href} {...ext} aria-label={label} className="flex size-11 items-center justify-center rounded-full border border-gold/50 text-gold-light transition hover:bg-gold hover:text-ink"><Icon className="size-5" /></a>
           ))}
