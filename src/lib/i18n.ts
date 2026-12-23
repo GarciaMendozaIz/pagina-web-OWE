@@ -28,7 +28,7 @@ export const t = {
       h1: "Cómo bailar el vals en tu boda",
       sub: "Diseñamos tu vals con tus canciones favoritas, a tu ritmo y desde casa.",
       cta: "Ver coreografías grabadas",
-      chips: ["mix de baile para novios", "vals con papá", "baile novio y mamá", "Coreografía de boda fácil (sin saber bailar)", "baile de novios estilo bachata, salsa o balada pop"],
+      chips: ["Vals novios", "vals con papá", "baile novio y mamá", "Coreografía de boda fácil (sin saber bailar)", "baile de novios estilo bachata, salsa o balada pop"],
     },
     choreo: {
       eyebrow: "Servicio principal",
