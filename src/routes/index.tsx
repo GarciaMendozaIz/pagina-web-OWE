@@ -199,10 +199,12 @@ function Index() {
             <div className="hero-in mt-10" style={{ animationDelay: "300ms" }}>
               <button onClick={() => go("coreografias")} className="btn-gold px-8 py-4 text-base">{d.hero.cta}</button>
             </div>
-            <p className="hero-in mx-auto mt-10 max-w-3xl text-sm leading-relaxed text-gold" style={{ animationDelay: "450ms" }}>
+            <p className="hero-in mx-auto mt-10 max-w-3xl text-sm leading-relaxed text-gold-light" style={{ animationDelay: "450ms" }}>
+              <span aria-hidden className="mr-2 text-gold-light/60">—</span>
               {d.hero.chips.map((c, i) => (
-                <span key={c}>{i > 0 && <span aria-hidden className="mx-2 text-gold/60">—</span>}{c}</span>
+                <span key={c}>{i > 0 && <span aria-hidden className="mx-2 text-gold-light/60">—</span>}{c}</span>
               ))}
+              <span aria-hidden className="ml-2 text-gold-light/60">—</span>
             </p>
           </div>
         </section>
