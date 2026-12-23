@@ -46,7 +46,7 @@ export const t = {
         cta: "Escríbenos por WhatsApp",
       },
       cards: [
-        { song: "Perfect", style: "Vals clásico", level: "Principiante" },
+        { song: "Can't Take My Eyes Off You — Muse", style: "Rock", level: "Principiante" },
         { song: "Thinking Out Loud", style: "Balada pop", level: "Principiante" },
         { song: "Propuesta Indecente", style: "Bachata", level: "Intermedio" },
         { song: "Vivir Mi Vida", style: "Salsa", level: "Intermedio" },
@@ -131,7 +131,7 @@ export const t = {
         cta: "Message us on WhatsApp",
       },
       cards: [
-        { song: "Perfect", style: "Classic waltz", level: "Beginner" },
+        { song: "Can't Take My Eyes Off You — Muse", style: "Rock", level: "Beginner" },
         { song: "Thinking Out Loud", style: "Pop ballad", level: "Beginner" },
         { song: "Propuesta Indecente", style: "Bachata", level: "Intermediate" },
         { song: "Vivir Mi Vida", style: "Salsa", level: "Intermediate" },
