@@ -238,7 +238,7 @@ function Index() {
                         <p className="text-xs font-semibold uppercase tracking-widest text-gold-deep">{c.style}</p>
                         <h3 className="mt-2 font-display text-2xl text-navy">{c.song}</h3>
                         <p className="mt-1 text-sm text-muted-foreground">{d.choreo.level}: {c.level}</p>
-                        <a href={LINKS.choreo} {...ext} className="btn-gold mt-5 block w-full px-5 py-3 text-center text-sm">{d.choreo.buy}</a>
+                        <a href={"href" in c ? c.href : LINKS.choreo} {...ext} className="btn-gold mt-5 block w-full px-5 py-3 text-center text-sm">{d.choreo.buy}</a>
                       </div>
                     </article>
                   </Reveal>
