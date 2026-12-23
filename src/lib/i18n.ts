@@ -28,7 +28,7 @@ export const t = {
       h1: "Cómo bailar el vals en tu boda",
       sub: "Diseñamos tu vals con tus canciones favoritas, a tu ritmo y desde casa.",
       cta: "Ver coreografías grabadas",
-      chips: ["Vals novios", "vals con papá", "baile novio y mamá", "Coreografía de boda fácil (sin saber bailar)", "baile de novios estilo bachata, salsa o balada pop"],
+      chips: ["Vals novios", "Vals con papá", "Baile novio y mamá", "Coreografía de boda fácil (sin saber bailar)", "Baile de novios estilo bachata, salsa o balada pop"],
     },
     choreo: {
       eyebrow: "Servicio principal",
@@ -113,7 +113,7 @@ export const t = {
       h1: "Surprise wedding dance: your first dance, even with two left feet",
       sub: "Learn wedding dance choreographies to your favorite songs, at your own pace, from home.",
       cta: "See recorded choreographies",
-      chips: ["couple's dance mix", "father-daughter dance", "mother-son dance", "wedding choreography for non-dancers", "bachata, salsa or pop ballad wedding dance"],
+      chips: ["Couple's dance mix", "Father-daughter dance", "Mother-son dance", "Wedding choreography for non-dancers", "Bachata, salsa or pop ballad wedding dance"],
     },
     choreo: {
       eyebrow: "Main service",
