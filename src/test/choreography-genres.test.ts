@@ -44,3 +44,15 @@ describe("Hasta Mi Final genre filters", () => {
     });
   }
 });
+
+describe("Lo Logramos genre filters", () => {
+  it("includes Lo Logramos under Regional Mexicano", () => {
+    const songs = t.es.choreo.cards.filter((card) => matchesChoreographyGenre(card, "Regional Mexicano"));
+    expect(songs.map((card) => card.song)).toContain("Lo Logramos — Low y La Receta");
+  });
+
+  it("includes Lo Logramos under Regional Mexican in English", () => {
+    const songs = t.en.choreo.cards.filter((card) => matchesChoreographyGenre(card, "Regional Mexican"));
+    expect(songs.map((card) => card.song)).toContain("Lo Logramos — Low y La Receta");
+  });
+});

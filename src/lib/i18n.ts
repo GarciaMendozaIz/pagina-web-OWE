@@ -1,5 +1,6 @@
 import eresMiSuenoImg from "@/assets/eres-mi-sueno.png.asset.json";
 import hastaMiFinalImg from "@/assets/hasta-mi-final.png.asset.json";
+import loLogramosImg from "@/assets/lo-logramos.png.asset.json";
 
 export type Lang = "es" | "en";
 
@@ -61,7 +62,7 @@ export const t = {
         { song: "Contigo Sí — JM Caballero", genres: ["Flamenco", "Pop", "Ritmos Urbanos"], level: "Principiante" },
         { song: "Eres mi Sueño — Fonseca", genres: ["Pop", "Merengue"], level: "Intermedio", image: eresMiSuenoImg.url },
         { song: "Hasta Mi Final — Il Divo", genres: ["Pop", "Opera"], level: "Intermedio", image: hastaMiFinalImg.url },
-        { song: "Mi Niña Bonita", genres: ["Vals con papá"], level: "Principiante" },
+        { song: "Lo Logramos — Low y La Receta", genres: ["Regional Mexicano"], level: "Principiante", image: loLogramosImg.url },
         { song: "Señora, Señora", genres: ["Baile novio y mamá"], level: "Principiante" },
       ] as ChoreoCard[],
       seoTitle: "Una coreografía para cada momento",
@@ -146,7 +147,7 @@ export const t = {
         { song: "Contigo Sí — JM Caballero", genres: ["Flamenco", "Pop", "Urban Rhythms"], level: "Beginner" },
         { song: "Eres mi Sueño — Fonseca", genres: ["Pop", "Merengue"], level: "Intermediate", image: eresMiSuenoImg.url },
         { song: "Hasta Mi Final — Il Divo", genres: ["Pop", "Opera"], level: "Intermediate", image: hastaMiFinalImg.url },
-        { song: "Mi Niña Bonita", genres: ["Father-daughter dance"], level: "Beginner" },
+        { song: "Lo Logramos — Low y La Receta", genres: ["Regional Mexican"], level: "Beginner", image: loLogramosImg.url },
         { song: "Señora, Señora", genres: ["Mother-son dance"], level: "Beginner" },
       ] as ChoreoCard[],
       seoTitle: "A choreography for every moment",
