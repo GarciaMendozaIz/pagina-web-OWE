@@ -5,7 +5,7 @@ describe("Contigo Sí genre filters", () => {
   for (const genre of ["Flamenco", "Pop", "Ritmos Urbanos"]) {
     it(`includes Contigo Sí under ${genre}`, () => {
       const songs = t.es.choreo.cards.filter((card) => matchesChoreographyGenre(card, genre));
-      expect(songs.map((card) => card.song)).toEqual(["Contigo Sí — JM Caballero"]);
+      expect(songs.map((card) => card.song)).toContain("Contigo Sí — JM Caballero");
     });
   }
   it("does not include Contigo Sí under an unrelated genre", () => {
@@ -14,4 +14,18 @@ describe("Contigo Sí genre filters", () => {
     if (!card) throw new Error("Missing Contigo Sí");
     expect(matchesChoreographyGenre(card, "Rock")).toBe(false);
   });
+});
+
+describe("Eres mi Sueño genre filters", () => {
+  it("keeps Pop and Merengue as separate genres", () => {
+    const card = t.es.choreo.cards.find((item) => item.song === "Eres mi Sueño — Fonseca");
+    expect(card).toMatchObject({ genres: ["Pop", "Merengue"], level: "Intermedio" });
+  });
+
+  for (const genre of ["Pop", "Merengue"]) {
+    it(`includes Eres mi Sueño under ${genre}`, () => {
+      const songs = t.es.choreo.cards.filter((card) => matchesChoreographyGenre(card, genre));
+      expect(songs.map((card) => card.song)).toContain("Eres mi Sueño — Fonseca");
+    });
+  }
 });

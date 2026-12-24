@@ -48,7 +48,7 @@ export const t = {
       cards: [
         { song: "Can't Take My Eyes Off You — Muse", genres: ["Rock"], level: "Principiante", href: "https://pay.hotmart.com/I109069547U" },
         { song: "Contigo Sí — JM Caballero", genres: ["Flamenco", "Pop", "Ritmos Urbanos"], level: "Principiante" },
-        { song: "Propuesta Indecente", genres: ["Bachata"], level: "Intermedio" },
+        { song: "Eres mi Sueño — Fonseca", genres: ["Pop", "Merengue"], level: "Intermedio" },
         { song: "Vivir Mi Vida", genres: ["Salsa"], level: "Intermedio" },
         { song: "Mi Niña Bonita", genres: ["Vals con papá"], level: "Principiante" },
         { song: "Señora, Señora", genres: ["Baile novio y mamá"], level: "Principiante" },
@@ -133,7 +133,7 @@ export const t = {
       cards: [
         { song: "Can't Take My Eyes Off You — Muse", genres: ["Rock"], level: "Beginner", href: "https://pay.hotmart.com/I109069547U" },
         { song: "Contigo Sí — JM Caballero", genres: ["Flamenco", "Pop", "Urban Rhythms"], level: "Beginner" },
-        { song: "Propuesta Indecente", genres: ["Bachata"], level: "Intermediate" },
+        { song: "Eres mi Sueño — Fonseca", genres: ["Pop", "Merengue"], level: "Intermediate" },
         { song: "Vivir Mi Vida", genres: ["Salsa"], level: "Intermediate" },
         { song: "Mi Niña Bonita", genres: ["Father-daughter dance"], level: "Beginner" },
         { song: "Señora, Señora", genres: ["Mother-son dance"], level: "Beginner" },
