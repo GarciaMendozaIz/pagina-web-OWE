@@ -1,6 +1,7 @@
 import eresMiSuenoImg from "@/assets/eres-mi-sueno.png.asset.json";
 import hastaMiFinalImg from "@/assets/hasta-mi-final.png.asset.json";
 import loLogramosImg from "@/assets/lo-logramos.png.asset.json";
+import meHaceTantoBienImg from "@/assets/me-hace-tanto-bien.png.asset.json";
 
 export type Lang = "es" | "en";
 
@@ -63,7 +64,7 @@ export const t = {
         { song: "Eres mi Sueño — Fonseca", genres: ["Pop", "Merengue"], level: "Intermedio", image: eresMiSuenoImg.url },
         { song: "Hasta Mi Final — Il Divo", genres: ["Pop", "Opera"], level: "Intermedio", image: hastaMiFinalImg.url },
         { song: "Lo Logramos — Low y La Receta", genres: ["Regional Mexicano"], level: "Principiante", image: loLogramosImg.url },
-        { song: "Señora, Señora", genres: ["Baile novio y mamá"], level: "Principiante" },
+        { song: "Me Hace Tanto Bien — Alejandro Fernández", genres: ["Pop"], level: "Principiante", image: meHaceTantoBienImg.url },
       ] as ChoreoCard[],
       seoTitle: "Una coreografía para cada momento",
       seo: "¿Te preocupa que sea una coreografía de boda sin saber bailar? Está pensada justo para ti. Encuentra el vals con papá más emotivo, un tierno baile novio y mamá, o un divertido baile de novios estilo bachata, salsa o balada pop para sorprender a tus invitados.",
@@ -148,7 +149,7 @@ export const t = {
         { song: "Eres mi Sueño — Fonseca", genres: ["Pop", "Merengue"], level: "Intermediate", image: eresMiSuenoImg.url },
         { song: "Hasta Mi Final — Il Divo", genres: ["Pop", "Opera"], level: "Intermediate", image: hastaMiFinalImg.url },
         { song: "Lo Logramos — Low y La Receta", genres: ["Regional Mexican"], level: "Beginner", image: loLogramosImg.url },
-        { song: "Señora, Señora", genres: ["Mother-son dance"], level: "Beginner" },
+        { song: "Me Hace Tanto Bien — Alejandro Fernández", genres: ["Pop"], level: "Beginner", image: meHaceTantoBienImg.url },
       ] as ChoreoCard[],
       seoTitle: "A choreography for every moment",
       seo: "Worried you can't dance? Our wedding choreography for non-dancers was made for you. Find a moving father-daughter dance, a sweet mother-son dance, or a fun bachata, salsa or pop ballad wedding dance to surprise your guests.",

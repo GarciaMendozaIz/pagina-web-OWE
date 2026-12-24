@@ -56,3 +56,19 @@ describe("Lo Logramos genre filters", () => {
     expect(songs.map((card) => card.song)).toContain("Lo Logramos — Low y La Receta");
   });
 });
+
+describe("Me Hace Tanto Bien genre filters", () => {
+  for (const lang of ["es", "en"] as const) {
+    it(`includes Me Hace Tanto Bien under Pop in ${lang}`, () => {
+      const songs = t[lang].choreo.cards.filter((card) => matchesChoreographyGenre(card, "Pop"));
+      expect(songs.map((card) => card.song)).toContain("Me Hace Tanto Bien — Alejandro Fernández");
+    });
+
+    it(`does not include Me Hace Tanto Bien under Regional Mexican in ${lang}`, () => {
+      const card = t[lang].choreo.cards.find((item) => item.song === "Me Hace Tanto Bien — Alejandro Fernández");
+      expect(card).toBeDefined();
+      if (!card) throw new Error("Missing Me Hace Tanto Bien");
+      expect(matchesChoreographyGenre(card, lang === "es" ? "Regional Mexicano" : "Regional Mexican")).toBe(false);
+    });
+  }
+});
