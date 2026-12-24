@@ -46,12 +46,12 @@ export const t = {
         cta: "Escríbenos por WhatsApp",
       },
       cards: [
-        { song: "Can't Take My Eyes Off You — Muse", style: "Rock", level: "Principiante", href: "https://pay.hotmart.com/I109069547U" },
-        { song: "Thinking Out Loud", style: "Balada pop", level: "Principiante" },
-        { song: "Propuesta Indecente", style: "Bachata", level: "Intermedio" },
-        { song: "Vivir Mi Vida", style: "Salsa", level: "Intermedio" },
-        { song: "Mi Niña Bonita", style: "Vals con papá", level: "Principiante" },
-        { song: "Señora, Señora", style: "Baile novio y mamá", level: "Principiante" },
+        { song: "Can't Take My Eyes Off You — Muse", genres: ["Rock"], level: "Principiante", href: "https://pay.hotmart.com/I109069547U" },
+        { song: "Contigo Sí — JM Caballero", genres: ["Flamenco", "Pop", "Ritmos Urbanos"], level: "Principiante" },
+        { song: "Propuesta Indecente", genres: ["Bachata"], level: "Intermedio" },
+        { song: "Vivir Mi Vida", genres: ["Salsa"], level: "Intermedio" },
+        { song: "Mi Niña Bonita", genres: ["Vals con papá"], level: "Principiante" },
+        { song: "Señora, Señora", genres: ["Baile novio y mamá"], level: "Principiante" },
       ],
       seoTitle: "Una coreografía para cada momento",
       seo: "¿Te preocupa que sea una coreografía de boda sin saber bailar? Está pensada justo para ti. Encuentra el vals con papá más emotivo, un tierno baile novio y mamá, o un divertido baile de novios estilo bachata, salsa o balada pop para sorprender a tus invitados.",
@@ -131,12 +131,12 @@ export const t = {
         cta: "Message us on WhatsApp",
       },
       cards: [
-        { song: "Can't Take My Eyes Off You — Muse", style: "Rock", level: "Beginner", href: "https://pay.hotmart.com/I109069547U" },
-        { song: "Thinking Out Loud", style: "Pop ballad", level: "Beginner" },
-        { song: "Propuesta Indecente", style: "Bachata", level: "Intermediate" },
-        { song: "Vivir Mi Vida", style: "Salsa", level: "Intermediate" },
-        { song: "Mi Niña Bonita", style: "Father-daughter dance", level: "Beginner" },
-        { song: "Señora, Señora", style: "Mother-son dance", level: "Beginner" },
+        { song: "Can't Take My Eyes Off You — Muse", genres: ["Rock"], level: "Beginner", href: "https://pay.hotmart.com/I109069547U" },
+        { song: "Contigo Sí — JM Caballero", genres: ["Flamenco", "Pop", "Urban Rhythms"], level: "Beginner" },
+        { song: "Propuesta Indecente", genres: ["Bachata"], level: "Intermediate" },
+        { song: "Vivir Mi Vida", genres: ["Salsa"], level: "Intermediate" },
+        { song: "Mi Niña Bonita", genres: ["Father-daughter dance"], level: "Beginner" },
+        { song: "Señora, Señora", genres: ["Mother-son dance"], level: "Beginner" },
       ],
       seoTitle: "A choreography for every moment",
       seo: "Worried you can't dance? Our wedding choreography for non-dancers was made for you. Find a moving father-daughter dance, a sweet mother-son dance, or a fun bachata, salsa or pop ballad wedding dance to surprise your guests.",
@@ -190,3 +190,7 @@ export const t = {
 } as const;
 
 export type Dict = (typeof t)[Lang];
+
+export function matchesChoreographyGenre(card: { genres: readonly string[] }, genre: string) {
+  return genre === "__all__" || card.genres.some((value) => value === genre);
+}

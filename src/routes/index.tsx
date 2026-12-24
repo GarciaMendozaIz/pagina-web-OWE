@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronDown, Menu, X, Instagram, Facebook, MessageCircle, Youtube } from "lucide-react";
 import { z } from "zod";
-import { t, LINKS, type Lang } from "@/lib/i18n";
+import { t, LINKS, matchesChoreographyGenre, type Lang } from "@/lib/i18n";
 import logo from "@/assets/owe-logo.png.asset.json";
 import heroVideo from "@/assets/wedding-dance-hero.mp4.asset.json";
 import heroPoster from "@/assets/hero-poster.jpg.asset.json";
@@ -104,8 +104,8 @@ function Index() {
   const d = t[lang];
 
   const levels = [ALL, ...Array.from(new Set(d.choreo.cards.map((c) => c.level)))];
-  const genres = [ALL, ...Array.from(new Set(d.choreo.cards.map((c) => c.style)))];
-  const visible = d.choreo.cards.filter((c) => (level === ALL || c.level === level) && (genre === ALL || c.style === genre));
+  const genres = [ALL, ...Array.from(new Set(d.choreo.cards.flatMap((c) => [...c.genres])))];
+  const visible = d.choreo.cards.filter((c) => (level === ALL || c.level === level) && matchesChoreographyGenre(c, genre));
 
   useEffect(() => {
     if (search.lang) return;
@@ -229,13 +229,15 @@ function Index() {
                   <Reveal key={c.song}>
                     <article className="group h-full overflow-hidden rounded-2xl border border-gold/20 bg-card shadow-soft transition hover:-translate-y-1 hover:shadow-elegant">
                       <div className="relative aspect-video overflow-hidden bg-warm">
-                        <img src={i % 2 ? coupleImg.url : heroPoster.url} alt={`${c.style}: ${c.song}`} loading="lazy" width={1920} height={1080} className="size-full object-cover transition duration-700 group-hover:scale-105" />
+                        <img src={i % 2 ? coupleImg.url : heroPoster.url} alt={`${c.genres.join(", ")}: ${c.song}`} loading="lazy" width={1920} height={1080} className="size-full object-cover transition duration-700 group-hover:scale-105" />
                         <span className="absolute inset-0 flex items-center justify-center bg-navy/20">
                           <span className="flex size-14 items-center justify-center rounded-full bg-white/90 text-gold-deep shadow-lg">▶</span>
                         </span>
                       </div>
                       <div className="p-6">
-                        <p className="text-xs font-semibold uppercase tracking-widest text-gold-deep">{c.style}</p>
+                        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-widest text-gold-deep">
+                          {c.genres.map((cardGenre) => <span key={cardGenre}>{cardGenre}</span>)}
+                        </div>
                         <h3 className="mt-2 font-display text-2xl text-navy">{c.song}</h3>
                         <p className="mt-1 text-sm text-muted-foreground">{d.choreo.level}: {c.level}</p>
                         <a href={"href" in c ? c.href : LINKS.choreo} {...ext} className="btn-gold mt-5 block w-full px-5 py-3 text-center text-sm">{d.choreo.buy}</a>

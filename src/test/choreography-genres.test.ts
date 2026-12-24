@@ -1,0 +1,17 @@
+import { describe, expect, it } from "vitest";
+import { matchesChoreographyGenre, t } from "@/lib/i18n";
+
+describe("Contigo Sí genre filters", () => {
+  for (const genre of ["Flamenco", "Pop", "Ritmos Urbanos"]) {
+    it(`includes Contigo Sí under ${genre}`, () => {
+      const songs = t.es.choreo.cards.filter((card) => matchesChoreographyGenre(card, genre));
+      expect(songs.map((card) => card.song)).toEqual(["Contigo Sí — JM Caballero"]);
+    });
+  }
+  it("does not include Contigo Sí under an unrelated genre", () => {
+    const card = t.es.choreo.cards.find((item) => item.song === "Contigo Sí — JM Caballero");
+    expect(card).toBeDefined();
+    if (!card) throw new Error("Missing Contigo Sí");
+    expect(matchesChoreographyGenre(card, "Rock")).toBe(false);
+  });
+});
