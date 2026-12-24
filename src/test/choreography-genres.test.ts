@@ -29,3 +29,18 @@ describe("Eres mi Sueño genre filters", () => {
     });
   }
 });
+
+describe("Hasta Mi Final genre filters", () => {
+  it("keeps Pop and Opera separate and uses the uploaded preview", () => {
+    const card = t.es.choreo.cards.find((item) => item.song === "Hasta Mi Final — Il Divo");
+    expect(card).toMatchObject({ genres: ["Pop", "Opera"], level: "Intermedio" });
+    expect(card?.image).toContain("hasta-mi-final.png");
+  });
+
+  for (const genre of ["Pop", "Opera"]) {
+    it(`includes Hasta Mi Final under ${genre}`, () => {
+      const songs = t.es.choreo.cards.filter((card) => matchesChoreographyGenre(card, genre));
+      expect(songs.map((card) => card.song)).toContain("Hasta Mi Final — Il Divo");
+    });
+  }
+});
