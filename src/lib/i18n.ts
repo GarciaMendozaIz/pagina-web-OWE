@@ -1,4 +1,14 @@
+import eresMiSuenoImg from "@/assets/eres-mi-sueno.png.asset.json";
+
 export type Lang = "es" | "en";
+
+export type ChoreoCard = {
+  song: string;
+  genres: string[];
+  level: string;
+  href?: string;
+  image?: string;
+};
 
 export const LINKS = {
   choreo: "https://pay.hotmart.com/D104437321P?bid=1796779324399",
@@ -48,11 +58,11 @@ export const t = {
       cards: [
         { song: "Can't Take My Eyes Off You — Muse", genres: ["Rock"], level: "Principiante", href: "https://pay.hotmart.com/I109069547U" },
         { song: "Contigo Sí — JM Caballero", genres: ["Flamenco", "Pop", "Ritmos Urbanos"], level: "Principiante" },
-        { song: "Eres mi Sueño — Fonseca", genres: ["Pop", "Merengue"], level: "Intermedio" },
+        { song: "Eres mi Sueño — Fonseca", genres: ["Pop", "Merengue"], level: "Intermedio", image: eresMiSuenoImg.url },
         { song: "Vivir Mi Vida", genres: ["Salsa"], level: "Intermedio" },
         { song: "Mi Niña Bonita", genres: ["Vals con papá"], level: "Principiante" },
         { song: "Señora, Señora", genres: ["Baile novio y mamá"], level: "Principiante" },
-      ],
+      ] as ChoreoCard[],
       seoTitle: "Una coreografía para cada momento",
       seo: "¿Te preocupa que sea una coreografía de boda sin saber bailar? Está pensada justo para ti. Encuentra el vals con papá más emotivo, un tierno baile novio y mamá, o un divertido baile de novios estilo bachata, salsa o balada pop para sorprender a tus invitados.",
     },
@@ -133,11 +143,11 @@ export const t = {
       cards: [
         { song: "Can't Take My Eyes Off You — Muse", genres: ["Rock"], level: "Beginner", href: "https://pay.hotmart.com/I109069547U" },
         { song: "Contigo Sí — JM Caballero", genres: ["Flamenco", "Pop", "Urban Rhythms"], level: "Beginner" },
-        { song: "Eres mi Sueño — Fonseca", genres: ["Pop", "Merengue"], level: "Intermediate" },
+        { song: "Eres mi Sueño — Fonseca", genres: ["Pop", "Merengue"], level: "Intermediate", image: eresMiSuenoImg.url },
         { song: "Vivir Mi Vida", genres: ["Salsa"], level: "Intermediate" },
         { song: "Mi Niña Bonita", genres: ["Father-daughter dance"], level: "Beginner" },
         { song: "Señora, Señora", genres: ["Mother-son dance"], level: "Beginner" },
-      ],
+      ] as ChoreoCard[],
       seoTitle: "A choreography for every moment",
       seo: "Worried you can't dance? Our wedding choreography for non-dancers was made for you. Find a moving father-daughter dance, a sweet mother-son dance, or a fun bachata, salsa or pop ballad wedding dance to surprise your guests.",
     },

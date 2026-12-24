@@ -229,7 +229,7 @@ function Index() {
                   <Reveal key={c.song}>
                     <article className="group h-full overflow-hidden rounded-2xl border border-gold/20 bg-card shadow-soft transition hover:-translate-y-1 hover:shadow-elegant">
                       <div className="relative aspect-video overflow-hidden bg-warm">
-                        <img src={i % 2 ? coupleImg.url : heroPoster.url} alt={`${c.genres.join(", ")}: ${c.song}`} loading="lazy" width={1920} height={1080} className="size-full object-cover transition duration-700 group-hover:scale-105" />
+                        <img src={c.image ?? (i % 2 ? coupleImg.url : heroPoster.url)} alt={`${c.genres.join(", ")}: ${c.song}`} loading="lazy" width={1920} height={1080} className="size-full object-cover transition duration-700 group-hover:scale-105" />
                         <span className="absolute inset-0 flex items-center justify-center bg-navy/20">
                           <span className="flex size-14 items-center justify-center rounded-full bg-white/90 text-gold-deep shadow-lg">▶</span>
                         </span>
